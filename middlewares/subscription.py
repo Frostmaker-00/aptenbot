@@ -58,6 +58,8 @@ class SubscriptionMiddleware(BaseMiddleware):
             await self._resolve_channel_ids(bot)
             logger.info(f"CHANNEL_IDS resolution attempt finished. Resolved IDs: {self.resolved_numeric_channel_ids}")
 
+        if not CHANNEL_IDS:
+            return await handler(event, data)
 
         if isinstance(event, Message):
             # Case 1: Message sent by any of the configured CHANNELs (via sender_chat)

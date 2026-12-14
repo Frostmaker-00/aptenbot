@@ -276,9 +276,6 @@ async def handle_img_command(message: Message, openai_client, flux_client, sessi
             await message.answer_photo(image_url)
     except Exception as e:
         await message.answer(f"Error generating image: {str(e)}")
-
-@router.message(Command("insta"))
-async def cmd_insta(message: Message, instagram_client):
     args = message.text.split(maxsplit=1)
     if len(args) < 2:
         await message.answer("Usage: /insta <link to instagram video>")

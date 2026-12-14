@@ -173,6 +173,15 @@ class Session:
             return assistant_message
 
         except Exception as e:
+            logger.exception("OpenAI request failed")
+            logger.error(f"OpenAI status: {getattr(e, 'status_code', None)}")
+
+
+            response_obj = getattr(e, "response", None)
+            if response_obj:
+                logger.error(f"HTTP response body: {response_obj.text}")
+                logger.error(f"HTTP response headers: {response_obj.headers}")
+
             return f"Error processing message with OpenAI: {str(e)}"
 
     async def process_claude_message(self, message: str, claude_client):
@@ -285,7 +294,7 @@ class Session:
             # completions servers (vLLM, etc.) do not accept "developer".
             history_messages = [
                 {"role": "system" if m["role"] == "developer" else m["role"], "content": m["content"]}
-                for m in messages
+                for m in messages[-6:]
             ]
             # Optional per-request body (e.g. {"chat_template_kwargs": {"thinking":
             # False}}) set on ephemeral guest sessions to suppress slow reasoning.

@@ -46,7 +46,6 @@ async def main():
     claude_client = ClaudeClient()
     gemini_client = GeminiClient()
     flux_client = FluxClient()
-    instagram_client = InstagrapiClient()
     guest_rate_limiter = await create_guest_rate_limiter(GUEST_RATE_LIMIT_PER_USER_MINUTE)
 
     # Build the provider -> chat-client map from the registry. Built-in styles
@@ -75,7 +74,6 @@ async def main():
     dp["subscription_manager"] = subscription_manager
     dp["openai_client"] = openai_client  # used by /img image generation
     dp["flux_client"] = flux_client
-    dp["instagram_client"] = instagram_client
     dp["provider_clients"] = provider_clients
 
     # Middlewares
@@ -87,7 +85,6 @@ async def main():
         session_manager=session_manager,
         openai_client=openai_client,
         flux_client=flux_client,
-        instagram_client=instagram_client,
         provider_clients=provider_clients,
     )
     dp.message.middleware(dependency_middleware)

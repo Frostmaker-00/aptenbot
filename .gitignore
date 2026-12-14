@@ -3,3 +3,14 @@
 __pycache__/
 deploy/
 .pytest_cache/
+.env
+.env.*
+!.env.example
+
+groq_response.txt
+response.txt
+test_groq.py
+
+*.db
+*.sqlite
+*.sqlite3
